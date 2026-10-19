@@ -1,0 +1,6 @@
+# Keep Vercel uploads (CLI deploys) to what the build needs
+.taste-skill
+_image-originals
+audit
+*.md
+!README.md

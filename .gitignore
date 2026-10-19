@@ -39,3 +39,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# design tooling and image backups (not needed in the deployed site)
+/.taste-skill/
+/_image-originals/
+
+# local QA screenshots
+/audit/

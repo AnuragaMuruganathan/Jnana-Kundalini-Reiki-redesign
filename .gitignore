@@ -46,3 +46,6 @@ next-env.d.ts
 
 # local QA screenshots
 /audit/
+
+.vercel
+.env*

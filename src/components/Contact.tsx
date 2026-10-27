@@ -11,7 +11,7 @@ export default function Contact({ t }: { t: Dict["contact"] }) {
     { href: site.line.url, name: "LINE", handle: site.line.id },
   ];
   return (
-    <Reveal id="contact" className="section bg-ground text-ink">
+    <Reveal id="contact" className="section screen bg-ground text-ink">
       <div className="wrap grid gap-10 md:grid-cols-12 md:gap-12">
         <div className="md:col-span-5">
           <h2 data-r className="text-title text-accent-hi">

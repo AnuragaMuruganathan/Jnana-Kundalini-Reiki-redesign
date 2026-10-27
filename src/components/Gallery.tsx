@@ -74,8 +74,8 @@ export default function Gallery({ t }: { t: Dict["gallery"] }) {
   const cur = open === null ? null : t.items[open];
 
   return (
-    <Reveal className="section bg-ground">
-      <ul className="wrap grid grid-flow-row-dense auto-rows-[44vw] grid-cols-2 gap-4 md:auto-rows-[clamp(200px,18vw,300px)] md:grid-cols-12 md:gap-5">
+    <Reveal className="section screen bg-ground lg:content-stretch">
+      <ul className="wrap grid grid-flow-row-dense auto-rows-[44vw] grid-cols-2 gap-4 md:auto-rows-[clamp(200px,18vw,300px)] md:grid-cols-12 md:gap-5 lg:grid-rows-3">
         {t.items.map((it, i) => (
           <li key={it.img} className={`group relative overflow-hidden bg-raised ${spans[i % spans.length]}`}>
             <button

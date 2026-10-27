@@ -6,7 +6,7 @@ import { img } from "@/lib/site";
 /** The rest of Wayan's story after the master introduction: the artist, then the path to the Reiki. */
 export default function Story({ t }: { t: Dict["story"] }) {
   return (
-    <Reveal className="bg-wine text-ink">
+    <Reveal className="screen bg-wine text-ink lg:content-stretch">
       <div className="grid md:grid-cols-12">
         <div className="wrap section flex flex-col justify-center gap-12 md:col-span-7">
           {t.chapters.map((c) => (

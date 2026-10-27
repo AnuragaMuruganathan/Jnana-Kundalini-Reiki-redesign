@@ -40,6 +40,11 @@ const en = {
     kanji: "霊気",
     note: "Rei-ki: the universal energy of love that flows within every consciousness.",
     names: "The same life energy is called ki (気) in Japan, qi in China and prana in Sanskrit.",
+    points: [
+      { title: "Reiki and Kundalini", body: "Two energies working together in initiation and healing." },
+      { title: "Heal yourself", body: "Self-healing powers grow, along with your abilities." },
+      { title: "Heal all life", body: "Share the energy with people, animals and plants." },
+    ],
   },
   pillars: {
     heading: "Simple, strong, balanced",

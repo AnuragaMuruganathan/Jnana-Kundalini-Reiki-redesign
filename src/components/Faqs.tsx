@@ -9,15 +9,16 @@ export default function Faqs({ t }: { t: Dict["faqs"] }) {
   };
 
   return (
-    <Reveal id="faqs" className="section bg-paper text-ink-dark">
+    <Reveal id="faqs" className="section screen bg-paper text-ink-dark">
       <div className="wrap max-w-[960px]">
         <h2 data-r className="text-title text-wine">
           {t.title}
         </h2>
+        {/* One answer open at a time (shared name), so the section keeps to one screen */}
         <div className="mt-8 flex flex-col border-t border-ink-dark/15">
           {t.items.map((f, i) => (
-            <details data-r key={f.q} className="group border-b border-ink-dark/15" open={i === 0}>
-              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-6 py-5 font-display text-lead leading-snug text-ink-dark transition-colors hover:text-wine group-open:text-wine md:py-6 [&::-webkit-details-marker]:hidden">
+            <details data-r key={f.q} name="faqs" className="group border-b border-ink-dark/15" open={i === 0}>
+              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-6 py-5 font-display text-lead leading-snug text-ink-dark transition-colors hover:text-wine group-open:text-wine md:py-6 lg:py-[1.6svh] [&::-webkit-details-marker]:hidden">
                 {f.q}
                 <svg
                   aria-hidden
@@ -30,7 +31,7 @@ export default function Faqs({ t }: { t: Dict["faqs"] }) {
                   <path d="M12 5v14M5 12h14" strokeLinecap="round" />
                 </svg>
               </summary>
-              <p className="max-w-[60ch] pb-6 text-body leading-[1.6] md:pb-7">{f.a}</p>
+              <p className="max-w-[60ch] pb-6 text-body leading-[1.6] md:pb-7 lg:pb-5">{f.a}</p>
             </details>
           ))}
         </div>

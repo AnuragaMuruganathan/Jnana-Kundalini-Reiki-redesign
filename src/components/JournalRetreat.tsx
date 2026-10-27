@@ -10,13 +10,13 @@ import { articleImage } from "@/lib/articleImage";
 export default function JournalRetreat({ locale, t }: { locale: Locale; t: Dict["journal"] }) {
   const fmt = new Intl.DateTimeFormat(locale === "ja" ? "ja-JP" : "en-GB", { dateStyle: "long", timeZone: "UTC" });
   return (
-    <Reveal id="journal" className="bg-paper text-ink-dark">
+    <Reveal id="journal" className="screen bg-paper text-ink-dark lg:content-stretch">
       <div className="grid md:grid-cols-12">
-        <div className="wrap section md:col-span-7">
+        <div className="wrap section md:col-span-7 lg:flex lg:flex-col lg:justify-center lg:py-[clamp(28px,5svh,72px)]">
           <h2 data-r className="text-title text-wine">
             {t.heading}
           </h2>
-          <ul className="mt-8 flex flex-col gap-3">
+          <ul className="mt-8 flex flex-col gap-3 lg:mt-[3svh]">
             {articles.map((a) => {
               const im = articleImage(a);
               return (
@@ -31,7 +31,7 @@ export default function JournalRetreat({ locale, t }: { locale: Locale; t: Dict[
                         {fmt.format(new Date(a.date))}
                       </time>
                       {a.body[locale].map((p) => (
-                        <p key={p} className="text-body leading-[1.6]">
+                        <p key={p} className="text-body leading-[1.6] lg:leading-[1.5]">
                           {p}
                         </p>
                       ))}

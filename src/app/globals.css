@@ -130,6 +130,25 @@ p {
   padding-block: var(--section);
 }
 
+/* Desktop: each section of the one page fills exactly the screen below the fixed header, so a header
+   jump shows that section alone, with nothing of its neighbours. Content is centred; a section only
+   grows past the screen when the window is too short for it. Layouts that should use the spare
+   height (photos) add content-stretch so their one row fills the section. */
+@media (min-width: 1024px) {
+  .screen {
+    display: grid;
+    align-content: center;
+    min-height: max(calc(100svh - 72px), 640px);
+  }
+  .screen.section {
+    padding-block: clamp(28px, 5svh, 72px);
+  }
+  /* Japanese reads well a little tighter than its 1.85 body leading, which keeps these sections to one screen */
+  :lang(ja) .screen {
+    line-height: 1.65;
+  }
+}
+
 .tnum {
   font-variant-numeric: tabular-nums;
 }

@@ -5,9 +5,9 @@ import { img } from "@/lib/site";
 
 export default function Master({ t }: { t: Dict["master"] }) {
   return (
-    <Reveal id="about" className="section bg-paper text-ink-dark">
+    <Reveal id="about" className="section screen bg-paper text-ink-dark lg:content-stretch">
       <div className="wrap grid gap-8 md:grid-cols-12 md:items-center md:gap-12">
-        <div data-r className="relative aspect-[4/5] overflow-hidden md:col-span-5">
+        <div data-r className="relative aspect-[4/5] overflow-hidden md:col-span-5 lg:aspect-auto lg:self-stretch">
           <Image src={img.wayanUbud.src} alt={t.alt} fill sizes="(min-width: 768px) 40vw, 100vw" className="object-cover object-top" />
         </div>
 

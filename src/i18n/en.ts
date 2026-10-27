@@ -21,15 +21,11 @@ const en = {
     mainLabel: "Main",
     skip: "Skip to content",
   },
-  chakras: ["Root", "Sacral", "Solar plexus", "Heart", "Throat", "Third eye", "Crown"],
-  chakraRailLabel: "Page sections, shown as the seven chakras",
   hero: {
     headline: "Life is Love, Love is Life.",
     sub: "Reiki healing and attunement with Reiki Master Wayan Meja in Ubud, Bali. In person or online.",
     cta: "Healing sessions",
     secondary: "Message on WhatsApp",
-    pause: "Pause slideshow",
-    play: "Play slideshow",
     barLeft: "Jl. Jero Gadung No.96, Ubud",
     barRight: "In person in Ubud · online worldwide",
     photoAlts: [
@@ -41,10 +37,9 @@ const en = {
   },
   intro: {
     heading: "An evolved Reiki, born in Ubud",
-    captions: [
-      "Usui and Kundalini Reiki, with Karuna and Tummo, joined into one force.",
-      "Fewer symbols, simpler mantras: stronger, yet gentle energy.",
-    ],
+    kanji: "霊気",
+    note: "Rei-ki: the universal energy of love that flows within every consciousness.",
+    names: "The same life energy is called ki (気) in Japan, qi in China and prana in Sanskrit.",
   },
   pillars: {
     heading: "Simple, strong, balanced",
@@ -118,7 +113,6 @@ const en = {
     ],
     footer: ["Sessions held in the Ubud area", "Stay at Shiva House or Shivananda Villa"],
     bgAlt: "Evening offerings at a Shiva shrine",
-    more: "All about the sessions",
   },
   master: {
     heading: "Reiki Master Wayan Meja",
@@ -126,15 +120,12 @@ const en = {
     overlay:
       "A mystery illness left him unable to eat or drink for four months. Kundalini Reiki healed him, and set him on this path.",
     alt: "Wayan Meja smiling, seated on a bench in Ubud",
-    mapLabel: "Map of Bali with Ubud marked",
-    ubud: "Ubud",
     facts: [
       ["Born in", "Ubud, Bali"],
       ["Teaching", "10+ years"],
       ["Painter since", "age 8"],
       ["Also", "architect, sculptor"],
     ],
-    link: "Read his story",
   },
   gallery: {
     open: "Open photo",
@@ -152,8 +143,6 @@ const en = {
   },
   journal: {
     heading: "Journal",
-    read: "Read",
-    all: "All articles",
     retreatTitle: "Retreats in Ubud",
     retreatBody: "Coming soon. Message Wayan to hear first.",
     retreatCta: "Register interest",
@@ -192,109 +181,29 @@ const en = {
     rights: "© 2026 Jnana Kundalini Reiki. All rights reserved.",
     place: "Reiki healing & attunement in Ubud, Bali",
   },
-  pages: {
-    healing: {
-      title: "Healing sessions",
-      sub: "Attunement to become a healer, or a session to rebalance body and energy.",
-      alt: "Wayan Meja giving a private healing under a canopy",
-      blocks: [
-        {
-          title: "Initiation & Attunement",
-          body: "The master passes the healing power to the student by opening the chakras and awakening Kundalini. Afterwards you are a Jnana Kundalini Reiki healer.",
-          facts: ["2–3 days with teaching and training", "No qualifications or experience needed", "Schedule adjusted to you"],
-          img: "attunement" as ImgKey,
-          alt: "Wayan Meja giving an attunement to a seated student",
-        },
-        {
-          title: "Chakra Balancing",
-          body: "The seven main chakras are cleansed and balanced, leaving body and energy field in harmony. It can ease physical or mental discomfort caused by imbalance.",
-          facts: ["In person in Ubud", "Online distance sessions", "Body and energy field in harmony"],
-          img: "chakraSession" as ImgKey,
-          alt: "Wayan Meja balancing the chakras of a resting client",
-        },
-      ],
-    },
-    reiki: {
-      title: "What is Jnana Kundalini Reiki?",
-      sub: "Reiki is love, and love is the answer.",
-      kanji: "霊気",
-      kanjiNote: "Rei-ki: the universal energy of love that flows within every consciousness.",
-      namesLine: "The same life energy is called ki (気) in Japan, qi in China and prana in Sanskrit.",
-      factsHeading: "What makes it different",
-      facts: [
-        { title: "Evolved Reiki", body: "Usui and Kundalini Reiki combined: stronger, yet gentle." },
-        { title: "Fewer symbols", body: "Simpler mantras and symbols, easy for anyone to apply." },
-        { title: "Reiki and Kundalini", body: "Two energies working together in initiation and healing." },
-        { title: "Open for good", body: "After attunement the chakras do not close; cleansing is automatic." },
-        { title: "Heal yourself", body: "Self-healing powers grow, along with your abilities." },
-        { title: "Heal all life", body: "Share the energy with people, animals and plants." },
-      ],
-      img: "gardenMeditation" as ImgKey,
-      alt: "Wayan Meja in meditation among tropical flowers",
-      img2: "japanStudents" as ImgKey,
-      alt2: "Wayan Meja seated with his students",
-    },
-    about: {
-      title: "Reiki Master Wayan Meja",
-      sub: "Creator of Jnana Kundalini Reiki. Born and living in Ubud, Bali.",
-      chapters: [
-        { title: "The healer", body: "For over ten years he has taught Reiki and Kundalini to students around the world." },
-        { title: "The artist", body: "A realist painter since the age of 8, with galleries abroad. Today he also designs villas and hotels, and sculpts Hindu gods such as Shiva." },
-        { title: "The illness", body: "A mystery illness left him unable to eat or drink for four months. When medicine failed, a Kundalini Reiki master healed him." },
-        { title: "The path", body: "He became an intuitive yoga teacher and Kundalini trainer, then received the creation of Jnana Kundalini Reiki." },
-      ],
-      img: "wayanPortrait" as ImgKey,
-      alt: "Portrait of Wayan Meja in white",
-      img2: "heroShiva" as ImgKey,
-      alt2: "Wayan Meja beside the Shiva statue",
-      img3: "wayanUbud" as ImgKey,
-      alt3: "Wayan Meja seated in Ubud",
-    },
-    retreats: {
-      title: "Retreats in Ubud",
-      sub: "Coming soon. Message Wayan on WhatsApp or social media to register your interest.",
-      cta: "Register interest",
-      alt: "Wayan Meja at the heart arch in a Balinese garden",
-      detailsHeading: "Planning a retreat",
-      details: [
-        ["Where", "The Ubud area, Bali"],
-        ["Stay", "Shiva House or Shivananda Villa"],
-        ["Dates", "To be announced. Register your interest to hear first."],
-      ],
-      note: "Prefer not to wait? Attunement and healing sessions are available by appointment.",
-      noteLink: "See the sessions",
-      imgs: [
-        { img: "waterTemple2" as ImgKey, alt: "Purification at the water temple" },
-        { img: "ricefield" as ImgKey, alt: "Students among the rice fields" },
-        { img: "ceremonyCircle" as ImgKey, alt: "A healing circle around a marigold mandala" },
-      ],
-    },
-    faqs: {
-      title: "Questions",
-      sub: "Anything else? Ask Wayan directly.",
-      items: [
-        { q: "I am interested in a healing session.", a: "Message Wayan through this website or by DM on social media." },
-        { q: "I would like to join a retreat.", a: "Message Wayan through this website or by DM on social media." },
-        { q: "How long does the attunement take?", a: "Two to three days in total, including teaching and training. The schedule can be adjusted to suit you." },
-        {
-          q: "Where are in-person sessions held?",
-          a: "Usually in the Ubud area; online distance sessions are also possible. For attunement, staying at Shiva House and Kundalini Reiki or Shivananda Villa makes teaching and training easier.",
-        },
-        { q: "Can I have a session online?", a: "Yes. Distance healing works online, wherever you are. Choose “Online” when you message Wayan." },
-        { q: "Do I need any experience?", a: "No. Attunement needs no qualifications or previous experience." },
-        { q: "What happens after attunement?", a: "The chakras stay open and cleansing continues on its own. You can heal yourself and share the energy with others." },
-      ],
-      img: "groupHealing" as ImgKey,
-      alt: "Wayan Meja guiding a group healing",
-    },
-    journal: {
-      title: "Journal",
-      sub: "Notes on energy, practice and meaning.",
-      alt: "Evening offerings at a Shiva shrine",
-      back: "All articles",
-    },
-    notFound: { title: "This path is closed", body: "The page you looked for does not exist.", home: "Return home" },
+  story: {
+    alt: "Portrait of Wayan Meja in white",
+    chapters: [
+      { title: "The artist", body: "A realist painter since the age of 8, with galleries abroad. Today he also designs villas and hotels, and sculpts Hindu gods such as Shiva." },
+      { title: "The path", body: "He became an intuitive yoga teacher and Kundalini trainer, then received the creation of Jnana Kundalini Reiki." },
+    ],
   },
+  faqs: {
+    title: "Questions",
+    items: [
+      { q: "I am interested in a healing session.", a: "Message Wayan through this website or by DM on social media." },
+      { q: "I would like to join a retreat.", a: "Message Wayan through this website or by DM on social media." },
+      { q: "How long does the attunement take?", a: "Two to three days in total, including teaching and training. The schedule can be adjusted to suit you." },
+      {
+        q: "Where are in-person sessions held?",
+        a: "Usually in the Ubud area; online distance sessions are also possible. For attunement, staying at Shiva House and Kundalini Reiki or Shivananda Villa makes teaching and training easier.",
+      },
+      { q: "Can I have a session online?", a: "Yes. Distance healing works online, wherever you are. Choose “Online” when you message Wayan." },
+      { q: "Do I need any experience?", a: "No. Attunement needs no qualifications or previous experience." },
+      { q: "What happens after attunement?", a: "The chakras stay open and cleansing continues on its own. You can heal yourself and share the energy with others." },
+    ],
+  },
+  notFound: { title: "This path is closed", body: "The page you looked for does not exist.", home: "Return home" },
 };
 
 export default en;

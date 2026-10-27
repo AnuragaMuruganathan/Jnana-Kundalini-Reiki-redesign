@@ -17,9 +17,8 @@
   --color-wine: #7a4250;
   --color-wine-deep: #5e3240;
 
+  /* One face for the whole site: the logo's hand (Klee One carries Japanese) */
   --font-display: var(--font-itim), "Klee One", ui-rounded, system-ui, sans-serif;
-  --font-body: var(--font-baskerville), "Zen Old Mincho", Georgia, serif;
-  --font-script: var(--font-sacramento), cursive;
 
   /* Five type steps for the whole site */
   --text-hero: clamp(2.75rem, 6.4vw, 6.5rem);
@@ -41,8 +40,8 @@
 @layer base {
 html {
   background: var(--color-ground);
-  /* Keeps keyboard-focused elements clear of the fixed header */
-  scroll-padding-top: 88px;
+  /* The fixed header's height: section jumps land just below it, and keyboard focus stays clear of it */
+  scroll-padding-top: 64px;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
@@ -58,7 +57,7 @@ html.lenis body {
 body {
   background: var(--color-ground);
   color: var(--color-ink);
-  font-family: var(--font-body);
+  font-family: var(--font-display);
   font-size: var(--text-body);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
@@ -97,8 +96,10 @@ p {
   text-wrap: pretty;
 }
 
-[id] {
-  scroll-margin-top: 84px;
+@media (min-width: 768px) {
+  html {
+    scroll-padding-top: 72px;
+  }
 }
 
 ::selection {
@@ -232,13 +233,13 @@ p {
 :lang(ja) .text-title {
   font-size: clamp(1.875rem, 3.4vw, 3.25rem);
 }
-/* Klee One is thin at 400 and reads lighter than the Mincho body; 600 restores heading > body */
+/* Klee One at 600 sets Japanese headings apart from body text set in the same face */
 :lang(ja) :is(h1, h2, h3, h4) {
   font-weight: 600;
   /* Itim (Latin) has no bold; never fake one */
   font-synthesis: none;
 }
-/* Japanese faces have no italic; a synthesised slant looks broken */
-:lang(ja) :is(em, i, .italic) {
+/* Neither Itim nor Klee One has an italic; a synthesised slant looks broken */
+:is(em, i, .italic) {
   font-style: normal;
 }

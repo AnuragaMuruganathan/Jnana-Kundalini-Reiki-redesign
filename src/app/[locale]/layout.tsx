@@ -1,15 +1,17 @@
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import "../globals.css";
-import { itim, sacramento, baskerville } from "../fonts";
+import { itim } from "../fonts";
 import { alternates, getDict, isLocale, locales } from "@/i18n/config";
-import { img, site } from "@/lib/site";
+import { site } from "@/lib/site";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SmoothScroll from "@/components/SmoothScroll";
-import ChakraRail from "@/components/ChakraRail";
 import MotionProvider from "@/components/MotionProvider";
 import { jaFontsHref } from "@/lib/jaFonts";
+
+// Cropped from the hero photo by scripts/images.mjs
+const ogImage = "/images/og.jpg";
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
@@ -27,7 +29,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     openGraph: {
       title: t.meta.title,
       description: t.meta.description,
-      images: [{ url: img.heroShiva.src, width: img.heroShiva.w, height: img.heroShiva.h }],
+      images: [{ url: ogImage, width: 1200, height: 630 }],
       locale: locale === "ja" ? "ja_JP" : "en_US",
       type: "website",
     },
@@ -46,7 +48,6 @@ export default async function LocaleLayout({
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const t = getDict(locale);
-  const fonts = [itim, sacramento, baskerville].map((f) => f.variable).join(" ");
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -54,7 +55,7 @@ export default async function LocaleLayout({
     name: site.name,
     url: site.url,
     telephone: site.phoneTel,
-    image: `${site.url}${img.heroShiva.src}`,
+    image: `${site.url}${ogImage}`,
     founder: { "@type": "Person", name: site.master },
     address: {
       "@type": "PostalAddress",
@@ -68,7 +69,7 @@ export default async function LocaleLayout({
   };
 
   return (
-    <html lang={locale} className={fonts}>
+    <html lang={locale} className={itim.variable}>
       {locale === "ja" && (
         <head>
           <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -84,7 +85,6 @@ export default async function LocaleLayout({
         <SmoothScroll />
         <MotionProvider>
           <Header locale={locale} t={t.nav} />
-          <ChakraRail names={t.chakras} label={t.chakraRailLabel} />
           <main id="main">{children}</main>
           <Footer locale={locale} t={t} />
         </MotionProvider>

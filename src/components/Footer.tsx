@@ -102,20 +102,21 @@ function Label({ children }: { children: ReactNode }) {
   );
 }
 
-/** The close of every page: a photographed invitation, then the ways in. */
+/** The close of the page: a photographed invitation, then the ways in. */
 export default function Footer({ locale, t }: { locale: Locale; t: Dict }) {
   const f = t.footer;
+  const at = (id: string) => `${href(locale)}#${id}`;
   const explore = [
-    { href: href(locale), label: t.nav.home },
-    { href: href(locale, "/jnana-kundalini-reiki"), label: t.nav.reiki },
-    { href: href(locale, "/retreats"), label: t.nav.retreats },
-    { href: href(locale, "/healing"), label: t.nav.healing },
-    { href: href(locale, "/journal"), label: t.nav.journal },
-    { href: href(locale, "/faqs"), label: t.nav.faqs },
+    { href: at("main"), label: t.nav.home },
+    { href: at("reiki"), label: t.nav.reiki },
+    { href: at("healing"), label: t.nav.healing },
+    { href: at("faqs"), label: t.nav.faqs },
+    { href: at("journal"), label: t.nav.journal },
+    { href: at("retreats"), label: t.nav.retreats },
   ];
   const about = [
-    { href: href(locale, "/about"), label: t.nav.about },
-    { href: `${href(locale)}#contact`, label: f.contact },
+    { href: at("about"), label: t.nav.about },
+    { href: at("contact"), label: f.contact },
   ];
   const social = [
     { href: site.instagram.url, name: "Instagram", icon: icon.instagram },
@@ -148,7 +149,7 @@ export default function Footer({ locale, t }: { locale: Locale; t: Dict }) {
         </div>
         <div className="wrap relative flex flex-col gap-7 py-12 md:flex-row md:items-center md:gap-[5vw] md:py-12 lg:px-[max(var(--gutter),7.5vw)]">
           <div>
-            <p className="max-w-[12ch] font-body text-[clamp(2.5rem,4.4vw,4.25rem)] leading-[1.06] tracking-[-0.01em] [:lang(ja)_&]:max-w-[8.6em] [:lang(ja)_&]:text-[clamp(2rem,3.6vw,3.25rem)]">
+            <p className="max-w-[12ch] font-display text-[clamp(2.5rem,4.4vw,4.25rem)] leading-[1.06] tracking-[-0.01em] [:lang(ja)_&]:max-w-[8.6em] [:lang(ja)_&]:text-[clamp(2rem,3.6vw,3.25rem)]">
               {f.head[0]}
               <em className="text-accent-hi">{f.head[1]}</em>
               {f.head[2]}
@@ -159,7 +160,7 @@ export default function Footer({ locale, t }: { locale: Locale; t: Dict }) {
             href={waLink()}
             target="_blank"
             rel="noopener"
-            className="group btn !min-h-14 shrink-0 self-start bg-wine !px-7 font-body text-ink shadow-[0_10px_30px_-12px_rgba(0,0,0,.6)] hover:bg-accent md:self-auto"
+            className="group btn !min-h-14 shrink-0 self-start bg-wine !px-7 font-display text-ink shadow-[0_10px_30px_-12px_rgba(0,0,0,.6)] hover:bg-accent md:self-auto"
           >
             <Icon className="size-6" filled>
               {icon.whatsapp}
@@ -180,7 +181,7 @@ export default function Footer({ locale, t }: { locale: Locale; t: Dict }) {
                 <Image src={img.logo.src} alt="" fill sizes="72px" className="object-cover object-[50%_35%]" />
               </span>
               <span className="flex flex-col gap-1.5">
-                <span translate="no" className="font-body text-[1.5rem] leading-tight">
+                <span translate="no" className="font-display text-[1.5rem] leading-tight">
                   {site.name}
                 </span>
                 <span className="flex flex-wrap items-center gap-x-2.5 font-display text-small uppercase tracking-[0.2em] text-accent">
@@ -218,9 +219,9 @@ export default function Footer({ locale, t }: { locale: Locale; t: Dict }) {
             <ul className="flex flex-col gap-2">
               {explore.map((l) => (
                 <li key={l.href}>
-                  <Link href={l.href} className="link">
+                  <a href={l.href} className="link">
                     {l.label}
-                  </Link>
+                  </a>
                 </li>
               ))}
             </ul>
@@ -233,9 +234,9 @@ export default function Footer({ locale, t }: { locale: Locale; t: Dict }) {
             <ul className="flex flex-col gap-2">
               {about.map((l) => (
                 <li key={l.href}>
-                  <Link href={l.href} className="link">
+                  <a href={l.href} className="link">
                     {l.label}
-                  </Link>
+                  </a>
                 </li>
               ))}
             </ul>
@@ -269,15 +270,15 @@ export default function Footer({ locale, t }: { locale: Locale; t: Dict }) {
         </div>
 
         <div className="wrap lg:px-[max(var(--gutter),5.8vw)]">
-          <div className="grid items-center gap-5 border-t border-ink/15 py-6 text-small md:grid-cols-[1fr_auto_1fr]">
+          <div className="grid items-center gap-3 border-t border-ink/15 py-3 text-small md:grid-cols-[1fr_auto_1fr]">
             <span className="text-ink/80">{f.rights}</span>
-            <span className="flex flex-col items-center gap-1 max-md:order-first max-md:items-start">
-              <Lotus />
-              <span className="flex items-center gap-4 italic text-ink/85">
-                <span aria-hidden className="h-px w-14 bg-ink/30 max-md:hidden" />
+            <span className="flex items-center gap-4 italic text-ink/85 max-md:order-first">
+              <span aria-hidden className="h-px w-14 bg-ink/30 max-md:hidden" />
+              <span className="flex items-center gap-2">
+                <Lotus />
                 {f.place}
-                <span aria-hidden className="h-px w-14 bg-ink/30 max-md:hidden" />
               </span>
+              <span aria-hidden className="h-px w-14 bg-ink/30 max-md:hidden" />
             </span>
             <a
               href="#main"

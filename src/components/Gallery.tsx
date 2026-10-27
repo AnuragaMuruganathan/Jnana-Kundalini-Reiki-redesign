@@ -26,7 +26,7 @@ const sizes = [
   "(min-width: 768px) 33vw, 100vw",
 ];
 
-export default function Gallery({ t, chakra }: { t: Dict["gallery"]; chakra?: number }) {
+export default function Gallery({ t }: { t: Dict["gallery"] }) {
   const [open, setOpen] = useState<number | null>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
@@ -74,7 +74,7 @@ export default function Gallery({ t, chakra }: { t: Dict["gallery"]; chakra?: nu
   const cur = open === null ? null : t.items[open];
 
   return (
-    <Reveal chakra={chakra} className="section bg-ground">
+    <Reveal className="section bg-ground">
       <ul className="wrap grid grid-flow-row-dense auto-rows-[44vw] grid-cols-2 gap-4 md:auto-rows-[clamp(200px,18vw,300px)] md:grid-cols-12 md:gap-5">
         {t.items.map((it, i) => (
           <li key={it.img} className={`group relative overflow-hidden bg-raised ${spans[i % spans.length]}`}>

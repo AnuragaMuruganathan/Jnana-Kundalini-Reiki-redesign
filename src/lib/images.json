@@ -1,0 +1,226 @@
+{
+  "/images/attunement.webp": {
+    "base": "/images/attunement",
+    "widths": [
+      128,
+      384,
+      640,
+      1080
+    ]
+  },
+  "/images/ceremony-circle.webp": {
+    "base": "/images/ceremony-circle",
+    "widths": [
+      128,
+      384,
+      640,
+      1080,
+      1232
+    ]
+  },
+  "/images/chakra-session.webp": {
+    "base": "/images/chakra-session",
+    "widths": [
+      128,
+      384,
+      640,
+      964
+    ]
+  },
+  "/images/footer-frangipani.jpg": {
+    "base": "/images/footer-frangipani",
+    "widths": [
+      128,
+      384,
+      640,
+      855
+    ]
+  },
+  "/images/garden-meditation.webp": {
+    "base": "/images/garden-meditation",
+    "widths": [
+      128,
+      384,
+      640,
+      828
+    ]
+  },
+  "/images/group-ceremony.webp": {
+    "base": "/images/group-ceremony",
+    "widths": [
+      128,
+      384,
+      640,
+      1080,
+      1226
+    ]
+  },
+  "/images/group-healing.webp": {
+    "base": "/images/group-healing",
+    "widths": [
+      128,
+      384,
+      640,
+      1080
+    ]
+  },
+  "/images/healing-seated.webp": {
+    "base": "/images/healing-seated",
+    "widths": [
+      128,
+      384,
+      640,
+      677
+    ]
+  },
+  "/images/heart-arch.jpg": {
+    "base": "/images/heart-arch",
+    "widths": [
+      128,
+      384,
+      640,
+      1080,
+      1108
+    ]
+  },
+  "/images/hero-shiva.jpg": {
+    "base": "/images/hero-shiva",
+    "widths": [
+      128,
+      384,
+      640,
+      1080,
+      1440,
+      1890
+    ]
+  },
+  "/images/japan-class.webp": {
+    "base": "/images/japan-class",
+    "widths": [
+      128,
+      384,
+      640,
+      1080
+    ]
+  },
+  "/images/japan-students.webp": {
+    "base": "/images/japan-students",
+    "widths": [
+      128,
+      384,
+      640,
+      1080,
+      1280
+    ]
+  },
+  "/images/logo.webp": {
+    "base": "/images/logo",
+    "widths": [
+      128,
+      384,
+      640,
+      1080,
+      1200
+    ]
+  },
+  "/images/ricefield-students.webp": {
+    "base": "/images/ricefield-students",
+    "widths": [
+      128,
+      384,
+      640,
+      1080,
+      1440,
+      1600
+    ]
+  },
+  "/images/session-canopy-2.webp": {
+    "base": "/images/session-canopy-2",
+    "widths": [
+      128,
+      384,
+      640,
+      1080,
+      1108
+    ]
+  },
+  "/images/session-canopy.webp": {
+    "base": "/images/session-canopy",
+    "widths": [
+      128,
+      384,
+      640,
+      1080,
+      1440,
+      1477
+    ]
+  },
+  "/images/shrine-night.webp": {
+    "base": "/images/shrine-night",
+    "widths": [
+      128,
+      384,
+      640,
+      1080,
+      1440,
+      1500
+    ]
+  },
+  "/images/stones.webp": {
+    "base": "/images/stones",
+    "widths": [
+      128,
+      384,
+      640,
+      1080,
+      1440,
+      1920
+    ]
+  },
+  "/images/water-temple-bath.webp": {
+    "base": "/images/water-temple-bath",
+    "widths": [
+      128,
+      384,
+      640,
+      964
+    ]
+  },
+  "/images/water-temple.jpg": {
+    "base": "/images/water-temple",
+    "widths": [
+      128,
+      384,
+      640,
+      1080,
+      1108
+    ]
+  },
+  "/images/wayan-namaste.jpg": {
+    "base": "/images/wayan-namaste",
+    "widths": [
+      128,
+      384,
+      640,
+      739
+    ]
+  },
+  "/images/wayan-portrait.webp": {
+    "base": "/images/wayan-portrait",
+    "widths": [
+      128,
+      384,
+      640,
+      959
+    ]
+  },
+  "/images/wayan-ubud.webp": {
+    "base": "/images/wayan-ubud",
+    "widths": [
+      128,
+      384,
+      640,
+      828
+    ]
+  }
+}

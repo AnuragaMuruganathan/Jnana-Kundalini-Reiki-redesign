@@ -3,15 +3,15 @@ import Composer from "./Composer";
 import type { Dict } from "@/i18n/en";
 import { site } from "@/lib/site";
 
-/** The close of every page: visit details beside the WhatsApp composer, on the dark ground so it runs straight into the footer. */
-export default function Contact({ t, chakra }: { t: Dict["contact"]; chakra?: number }) {
+/** The close of the page: visit details beside the WhatsApp composer, on the dark ground so it runs straight into the footer. */
+export default function Contact({ t }: { t: Dict["contact"] }) {
   const social = [
     { href: site.instagram.url, name: "Instagram", handle: site.instagram.handle },
     { href: site.tiktok.url, name: "TikTok", handle: site.tiktok.handle },
     { href: site.line.url, name: "LINE", handle: site.line.id },
   ];
   return (
-    <Reveal chakra={chakra} id="contact" className="section bg-ground text-ink">
+    <Reveal id="contact" className="section bg-ground text-ink">
       <div className="wrap grid gap-10 md:grid-cols-12 md:gap-12">
         <div className="md:col-span-5">
           <h2 data-r className="text-title text-accent-hi">

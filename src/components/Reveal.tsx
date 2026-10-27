@@ -9,8 +9,6 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 type Props = React.HTMLAttributes<HTMLElement> & {
   as?: "section" | "div" | "header" | "article" | "aside" | "li";
-  /** data-chakra index (1–7) marks a section on the chakra rail */
-  chakra?: number;
 };
 
 /**
@@ -18,7 +16,7 @@ type Props = React.HTMLAttributes<HTMLElement> & {
  * Content is rendered visible on the server; the hidden state is only applied once JS runs.
  * Children marked [data-wipe] enter with a clip-path wipe from the bottom instead.
  */
-export default function Reveal({ as: Tag = "section", chakra, children, ...rest }: Props) {
+export default function Reveal({ as: Tag = "section", children, ...rest }: Props) {
   const ref = useRef<HTMLElement>(null);
 
   useGSAP(
@@ -57,7 +55,7 @@ export default function Reveal({ as: Tag = "section", chakra, children, ...rest 
   );
 
   return (
-    <Tag ref={ref as never} data-chakra={chakra} {...rest}>
+    <Tag ref={ref as never} {...rest}>
       {children}
     </Tag>
   );

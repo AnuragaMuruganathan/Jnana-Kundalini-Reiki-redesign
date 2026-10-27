@@ -20,7 +20,8 @@ export function waLink(text?: string) {
   return text ? `${site.whatsapp}?text=${encodeURIComponent(text)}` : site.whatsapp;
 }
 
-/** Every photograph comes from the original site; sizes are the exported pixel dimensions. */
+/** Every photograph comes from the original site; sizes are the exported pixel dimensions.
+    `src` names the original in assets/photos (as /images/<file>); the image loader swaps in a resized WebP. */
 export const img = {
   heroShiva: { src: "/images/hero-shiva.jpg", w: 1890, h: 1890 },
   logo: { src: "/images/logo.webp", w: 1200, h: 1117 },
@@ -30,7 +31,6 @@ export const img = {
   wayanPortrait: { src: "/images/wayan-portrait.webp", w: 959, h: 1280 },
   wayanUbud: { src: "/images/wayan-ubud.webp", w: 828, h: 1018 },
   heartArch: { src: "/images/heart-arch.jpg", w: 1108, h: 1477 },
-  heartArch2: { src: "/images/heart-arch-2.jpg", w: 1108, h: 1477 },
   sessionCanopy: { src: "/images/session-canopy.webp", w: 1477, h: 1108 },
   sessionCanopy2: { src: "/images/session-canopy-2.webp", w: 1108, h: 1477 },
   waterTemple: { src: "/images/water-temple.jpg", w: 1108, h: 1477 },

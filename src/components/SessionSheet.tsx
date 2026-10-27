@@ -1,23 +1,12 @@
 import Image from "next/image";
-import Link from "next/link";
 import Reveal from "./Reveal";
 import type { Dict } from "@/i18n/en";
 import { img, type ImgKey } from "@/lib/site";
 
 /** The sessions set like a printed card: a scalloped paper sheet on a photograph of the place. */
-export default function SessionSheet({
-  t,
-  bg = "shrineNight",
-  moreHref,
-  chakra,
-}: {
-  t: Dict["sessions"];
-  bg?: ImgKey;
-  moreHref?: string;
-  chakra?: number;
-}) {
+export default function SessionSheet({ t, bg = "shrineNight" }: { t: Dict["sessions"]; bg?: ImgKey }) {
   return (
-    <Reveal chakra={chakra} className="section relative overflow-hidden">
+    <Reveal id="healing" className="section relative overflow-hidden">
       <Image src={img[bg].src} alt={t.bgAlt} fill sizes="100vw" className="object-cover object-[30%_40%]" />
       {/* A light wash evens out the photograph behind the scalloped edge */}
       <div aria-hidden className="absolute inset-0 bg-ground/35" />
@@ -53,11 +42,6 @@ export default function SessionSheet({
               <p key={f}>{f}</p>
             ))}
           </div>
-          {moreHref && (
-            <Link href={moreHref} className="btn btn-wine mt-8">
-              {t.more}
-            </Link>
-          )}
         </div>
       </div>
     </Reveal>

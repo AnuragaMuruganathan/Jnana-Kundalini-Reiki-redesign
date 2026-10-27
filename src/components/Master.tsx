@@ -1,12 +1,11 @@
 import Image from "next/image";
-import Link from "next/link";
 import Reveal from "./Reveal";
 import type { Dict } from "@/i18n/en";
 import { img } from "@/lib/site";
 
-export default function Master({ t, aboutHref }: { t: Dict["master"]; aboutHref: string }) {
+export default function Master({ t }: { t: Dict["master"] }) {
   return (
-    <Reveal chakra={5} className="section bg-paper text-ink-dark">
+    <Reveal id="about" className="section bg-paper text-ink-dark">
       <div className="wrap grid gap-8 md:grid-cols-12 md:items-center md:gap-12">
         <div data-r className="relative aspect-[4/5] overflow-hidden md:col-span-5">
           <Image src={img.wayanUbud.src} alt={t.alt} fill sizes="(min-width: 768px) 40vw, 100vw" className="object-cover object-top" />
@@ -30,11 +29,6 @@ export default function Master({ t, aboutHref }: { t: Dict["master"]; aboutHref:
               </div>
             ))}
           </dl>
-          <div data-r className="mt-8">
-            <Link href={aboutHref} className="btn btn-wine">
-              {t.link}
-            </Link>
-          </div>
         </div>
       </div>
     </Reveal>

@@ -1,14 +1,12 @@
-import Link from "next/link";
 import HeroPhotos from "./HeroPhotos";
-import { href, type Locale } from "@/i18n/config";
 import type { Dict } from "@/i18n/en";
 import { waLink } from "@/lib/site";
 
-export default function Hero({ locale, t }: { locale: Locale; t: Dict["hero"] }) {
+export default function Hero({ t }: { t: Dict["hero"] }) {
   return (
-    <section data-chakra={1} className="grid gap-3 p-3 pt-[76px] md:pt-[84px] lg:h-svh lg:min-h-[680px] lg:grid-cols-2">
+    <section className="grid gap-3 p-3 pt-[76px] md:pt-[84px] lg:h-svh lg:min-h-[680px] lg:grid-cols-2">
       <div className="relative order-first h-[40svh] overflow-hidden bg-raised md:h-[62svh] lg:order-last lg:h-auto">
-        <HeroPhotos keys={["heroShiva", "waterTemple2", "ceremonyCircle", "sessionCanopy2"]} alts={t.photoAlts} pauseLabel={t.pause} playLabel={t.play} />
+        <HeroPhotos keys={["heroShiva", "waterTemple2", "ceremonyCircle", "sessionCanopy2"]} alts={t.photoAlts} />
         <div className="absolute inset-x-0 bottom-0 hidden h-14 items-center justify-between gap-4 bg-ground px-4 text-small text-soft md:flex md:px-5">
           <span className="truncate">{t.barLeft}</span>
           <span className="truncate text-right">{t.barRight}</span>
@@ -20,7 +18,7 @@ export default function Hero({ locale, t }: { locale: Locale; t: Dict["hero"] })
           Jnana Kundalini Reiki
         </h1>
         <p
-          className="rise mt-3 font-script text-[clamp(2.5rem,4.4vw,4.25rem)] leading-[1.1] text-accent-hi [text-wrap:balance]"
+          className="rise mt-3 font-display text-[clamp(2.5rem,4.4vw,4.25rem)] leading-[1.1] text-accent-hi [text-wrap:balance]"
           style={{ ["--d" as string]: 260 }}
         >
           {t.headline}
@@ -32,9 +30,9 @@ export default function Hero({ locale, t }: { locale: Locale; t: Dict["hero"] })
           className="rise mt-8 flex w-full flex-col items-start gap-4 sm:w-auto sm:flex-row sm:items-center sm:gap-6"
           style={{ ["--d" as string]: 560 }}
         >
-          <Link href={href(locale, "/healing")} className="btn btn-wine w-full sm:w-auto">
+          <a href="#healing" className="btn btn-wine w-full sm:w-auto">
             {t.cta}
-          </Link>
+          </a>
           <a href={waLink()} target="_blank" rel="noopener" className="link font-display text-body text-ink hover:text-accent-hi max-sm:self-center">
             {t.secondary}
           </a>

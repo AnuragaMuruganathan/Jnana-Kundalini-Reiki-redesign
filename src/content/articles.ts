@@ -19,7 +19,7 @@ export const articles: Article[] = [
     body: {
       en: [
         "There are many methods to fasting, and fasting is one of the popular ways for energetically conscious souls to raise and optimize their energy.",
-        "In Sanskrit, sādhana means a spiritual practice: a discipline followed with devotion.",
+        "In Sanskrit, sadhana means a spiritual practice: a discipline followed with devotion.",
       ],
       ja: [
         "断食には様々な方法があり、エネルギーに意識的な魂が自らのエネルギーを高め、最適化するための一般的な方法のひとつです。",
@@ -36,7 +36,7 @@ export const articles: Article[] = [
     body: {
       en: [
         "What is the meaning of “Jnana” behind the name of Jnana Kundalini Reiki?",
-        "In Sanskrit, jñāna (ज्ञान) means knowledge or wisdom.",
+        "In Sanskrit, jnana (ज्ञान) means knowledge or wisdom.",
       ],
       ja: [
         "ジェナナクンダリーニレイキの名前に込められた「ジェナナ」の意味とは？",
@@ -46,7 +46,3 @@ export const articles: Article[] = [
     alt: { en: "Wayan Meja teaching a class of students", ja: "生徒たちに教えるワヤン・メジャ師" },
   },
 ];
-
-export function getArticle(slug: string) {
-  return articles.find((a) => a.slug === slug);
-}

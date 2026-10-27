@@ -5,7 +5,7 @@ import { img } from "@/lib/site";
 
 export default function Pillars({ t }: { t: Dict["pillars"] }) {
   return (
-    <section data-chakra={3} className="section bg-ground">
+    <section className="section bg-ground">
       <div className="wrap grid gap-10 md:grid-cols-12 md:gap-10">
         <div className="md:col-span-5">
           {/* On desktop the photograph runs the full height of the pillar grid beside it, so neither column ends early */}

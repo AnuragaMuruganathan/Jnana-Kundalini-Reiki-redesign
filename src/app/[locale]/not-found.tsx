@@ -11,7 +11,7 @@ import { img } from "@/lib/site";
 export default function NotFound() {
   const params = useParams<{ locale?: string }>();
   const locale = params?.locale === "ja" ? "ja" : "en";
-  const t = (locale === "ja" ? ja : en).pages.notFound;
+  const t = (locale === "ja" ? ja : en).notFound;
   return (
     <section className="grid gap-3 p-3 pt-[76px] md:h-svh md:grid-cols-2 md:pt-[84px]">
       <div className="relative aspect-square md:aspect-auto">

@@ -43,14 +43,15 @@ export default function Header({ locale, t }: { locale: Locale; t: Dict["nav"] }
   const other: Locale = locale === "en" ? "ja" : "en";
   const switchHref = pathname.replace(/^\/(en|ja)(?=\/|$)/, `/${other}`) || `/${other}`;
 
+  // Sections of the one page, in page order. Plain anchors so the jump stays on the page (and works from the 404 page too).
+  const at = (id: string) => `${href(locale)}#${id}`;
   const links = [
-    { href: href(locale, "/healing"), label: t.healing },
-    { href: href(locale, "/jnana-kundalini-reiki"), label: t.reiki },
-    { href: href(locale, "/about"), label: t.about },
-    { href: href(locale, "/journal"), label: t.journal },
-    { href: href(locale, "/faqs"), label: t.faqs },
+    { href: at("reiki"), label: t.reiki },
+    { href: at("healing"), label: t.healing },
+    { href: at("about"), label: t.about },
+    { href: at("faqs"), label: t.faqs },
+    { href: at("journal"), label: t.journal },
   ];
-  const isActive = (h: string) => pathname === h || pathname.startsWith(h + "/");
 
   return (
     <header
@@ -75,14 +76,9 @@ export default function Header({ locale, t }: { locale: Locale; t: Dict["nav"] }
 
         <nav aria-label={t.mainLabel} className="hidden items-center gap-7 lg:flex">
           {links.map((l) => (
-            <Link
-              key={l.href}
-              href={l.href}
-              aria-current={isActive(l.href) ? "page" : undefined}
-              className={`link font-display text-body transition-colors hover:text-accent-hi ${isActive(l.href) ? "text-accent-hi" : ""}`}
-            >
+            <a key={l.href} href={l.href} className="link font-display text-body transition-colors hover:text-accent-hi">
               {l.label}
-            </Link>
+            </a>
           ))}
         </nav>
 
@@ -133,7 +129,7 @@ export default function Header({ locale, t }: { locale: Locale; t: Dict["nav"] }
             className="wrap fixed inset-x-0 bottom-0 top-16 flex flex-col justify-between overflow-y-auto overscroll-contain bg-ground pb-[max(24px,env(safe-area-inset-bottom))] pt-6 lg:hidden"
           >
             <ul className="flex flex-col gap-1">
-              {[{ href: href(locale), label: t.home }, ...links, { href: href(locale, "/retreats"), label: t.retreats }].map(
+              {[{ href: at("main"), label: t.home }, ...links, { href: at("retreats"), label: t.retreats }].map(
                 (l, i) => (
                   <m.li
                     key={l.href}
@@ -141,12 +137,9 @@ export default function Header({ locale, t }: { locale: Locale; t: Dict["nav"] }
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.05 + i * 0.05, duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
                   >
-                    <Link
-                      href={l.href}
-                      className={`block py-1.5 font-display text-sub leading-tight ${isActive(l.href) ? "text-accent-hi" : ""}`}
-                    >
+                    <a href={l.href} onClick={() => setOpen(false)} className="block py-1.5 font-display text-sub leading-tight">
                       {l.label}
-                    </Link>
+                    </a>
                   </m.li>
                 ),
               )}

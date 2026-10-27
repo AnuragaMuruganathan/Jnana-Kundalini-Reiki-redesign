@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { locales, defaultLocale } from "@/i18n/config";
 
-/** Old GoDaddy URLs mapped to the new routes, so existing links and search results keep working. */
+/** Old GoDaddy URLs mapped to the earlier per-page routes; those then resolve to a section of the one page below. */
 const legacy: Record<string, string> = {
   "/about-me": "/en/about",
   "/my-articles": "/en/journal",
@@ -17,10 +17,30 @@ const legacy: Record<string, string> = {
   "/ブログ": "/ja/journal",
 };
 
+/** The site used to have a page per topic; each is now a section of the single page. */
+const sections: Record<string, string> = {
+  healing: "healing",
+  "jnana-kundalini-reiki": "reiki",
+  about: "about",
+  retreats: "retreats",
+  faqs: "faqs",
+  journal: "journal",
+};
+
+/** `/en/about` (or `/en/journal/<slug>`) becomes `/en#about`; anything else is left alone. */
+function toSection(req: NextRequest, path: string) {
+  const m = path.match(/^\/([a-z]+)\/([^/]+)(?:\/.*)?$/);
+  if (!m || !(locales as readonly string[]).includes(m[1]) || !sections[m[2]]) return;
+  const url = req.nextUrl.clone();
+  url.pathname = `/${m[1]}`;
+  url.hash = sections[m[2]];
+  return NextResponse.redirect(url, 308);
+}
+
 export function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;
   if (/\.[a-z0-9]+$/i.test(pathname)) return;
-  if (locales.some((l) => pathname === `/${l}` || pathname.startsWith(`/${l}/`))) return;
+  if (locales.some((l) => pathname === `/${l}` || pathname.startsWith(`/${l}/`))) return toSection(req, pathname);
 
   let path: string;
   try {
@@ -29,17 +49,10 @@ export function middleware(req: NextRequest) {
     path = pathname;
   }
 
-  const url = req.nextUrl.clone();
-  if (legacy[path]) {
-    url.pathname = legacy[path];
-    return NextResponse.redirect(url, 308);
-  }
-  const post = path.match(/^\/f\/([\w-]+)$/);
-  if (post) {
-    url.pathname = `/en/journal/${post[1]}`;
-    return NextResponse.redirect(url, 308);
-  }
+  if (legacy[path]) return toSection(req, legacy[path]) ?? NextResponse.redirect(new URL(legacy[path], req.url), 308);
+  if (/^\/f\/[\w-]+$/.test(path)) return toSection(req, "/en/journal");
 
+  const url = req.nextUrl.clone();
   url.pathname = `/${pickLocale(req)}${pathname === "/" ? "" : pathname}`;
   const res = NextResponse.redirect(url);
   res.headers.set("Vary", "Accept-Language, Cookie");
